@@ -1,0 +1,54 @@
+[project]
+name = "venvmux"
+version = "1.0.0"
+description = "Run Python functions in persistent, warm subprocesses inside isolated virtual environments."
+readme = "README.md"
+authors = [
+    { name = "Simon Waloschek", email = "waloschek@pm.me" },
+]
+requires-python = ">=3.11"
+dependencies = []
+license = { file = "LICENSE" }
+keywords = [
+    "venv",
+    "subprocess",
+    "workers",
+    "isolation",
+    "autoscale",
+    "uv",
+    "pip",
+]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: System :: Distributed Computing",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/sonovice/venvmux"
+Repository = "https://github.com/sonovice/venvmux"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-timeout>=2.1",
+    "pytest-cov>=4.0",
+    "ruff>=0.4",
+    "mypy>=1.10",
+    "pre-commit>=3.5",
+]
+speed = [
+    "orjson>=3.9",
+]
+
+[project.scripts]
+venvmux-worker = "venvmux.worker_runtime:main"
+
+[build-system]
+requires = ["uv_build>=0.9.4,<0.10.0"]
+build-backend = "uv_build"
